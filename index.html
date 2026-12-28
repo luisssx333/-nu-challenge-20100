@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6b35d5">
+<title>NU Challenge · $20,100</title>
+<style>
+:root{--bg:#f6f3fb;--card:#fff;--ink:#211936;--muted:#817991;--purple:#6b35d5;--purple2:#8b5cf6;--line:#eee8f7;--green:#16865a;--shadow:0 12px 35px rgba(46,24,85,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{font-weight:850;letter-spacing:.04em;font-size:14px;color:var(--purple)}.pill{font-size:11px;background:#eee7ff;color:var(--purple);padding:7px 10px;border-radius:99px;font-weight:700}
+.hero{background:linear-gradient(135deg,#5424b8,#8d5cf6);color:white;border-radius:26px;padding:23px 21px;box-shadow:0 16px 35px rgba(91,45,185,.22);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff25;border-radius:50%;right:-65px;top:-65px;box-shadow:0 0 0 22px #ffffff0c,0 0 0 45px #ffffff09}.eyebrow{font-size:11px;opacity:.8;font-weight:700;letter-spacing:.12em}.big{font-size:38px;font-weight:850;letter-spacing:-1.5px;margin:8px 0 2px}.sub{font-size:13px;opacity:.82}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.stat{background:#ffffff18;border:1px solid #ffffff24;border-radius:15px;padding:12px}.stat small{display:block;font-size:11px;opacity:.78;margin-bottom:5px}.stat strong{font-size:18px}.progressline{height:9px;background:#ffffff35;border-radius:20px;margin-top:18px;overflow:hidden}.progressline span{height:100%;display:block;background:white;border-radius:20px;width:0%;transition:width .25s}.progressmeta{display:flex;justify-content:space-between;font-size:11px;margin-top:7px;opacity:.85}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:25px 2px 12px}.sectionhead h2{font-size:17px;margin:0}.sectionhead p{font-size:11px;color:var(--muted);margin:4px 0 0}.legend{font-size:10px;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:21px;padding:15px;box-shadow:var(--shadow)}.toolbar{display:flex;gap:8px;margin-bottom:13px}.search{min-width:0;flex:1;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;background:#fcfbfe;color:var(--ink);outline:none}.filter{border:1px solid var(--line);background:#fff;border-radius:12px;padding:0 11px;color:var(--ink);font-weight:650;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.cell{border:1px solid var(--line);background:#fbfaff;border-radius:12px;min-height:56px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;color:var(--ink);cursor:pointer;transition:.12s;padding:5px 2px}.cell b{font-size:15px}.cell small{font-size:9px;color:var(--muted)}.cell.done{background:#e8f7f0;border-color:#bce8d2;color:#116b49}.cell.done small{color:#16865a}.cell:active{transform:scale(.96)}.cell.hidden{display:none}
+.actions{display:flex;gap:9px;margin-top:15px}.btn{border:0;border-radius:13px;padding:13px 15px;font-weight:750;font-size:13px;cursor:pointer}.primary{background:var(--purple);color:#fff;flex:1}.secondary{background:#f0eafd;color:var(--purple)}.note{font-size:11px;line-height:1.5;color:var(--muted);margin:13px 3px 0}
+.history{margin-top:15px}.empty{text-align:center;color:var(--muted);font-size:12px;padding:20px 5px}.entry{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:12px}.entry:last-child{border:0}.entry strong{display:block;font-size:13px}.entry small{color:var(--muted)}.entry .amount{font-weight:800;color:var(--green);white-space:nowrap}
+.footer{text-align:center;color:#a49caf;font-size:10px;margin:22px 0 0}
+.overlay{position:fixed;inset:0;background:#1c1236a6;display:none;align-items:end;justify-content:center;padding:12px;z-index:5}.overlay.show{display:flex}.modal{background:white;border-radius:24px 24px 18px 18px;padding:22px;width:min(100%,480px);box-shadow:0 20px 60px #1a0e3b55}.modal h3{margin:0 0 7px;font-size:19px}.modal p{margin:0 0 16px;color:var(--muted);font-size:12px;line-height:1.5}.modal label{display:block;font-size:11px;color:var(--muted);font-weight:700;margin:13px 0 6px}.modal input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}.modalactions{display:flex;gap:8px;margin-top:18px}.modalactions .btn{flex:1}
+.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,20px);background:#24183b;color:white;padding:11px 16px;border-radius:99px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;z-index:10;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:560px){.grid{grid-template-columns:repeat(10,minmax(0,1fr))}.cell{min-height:62px}.wrap{padding-top:32px}.overlay{align-items:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">NU CHALLENGE</div><div class="pill">RETO DE AHORRO · MXN</div></div>
+  <section class="hero">
+    <div class="eyebrow">TU META</div>
+    <div class="big" id="saved">$0</div>
+    <div class="sub">de $20,100 pesos ahorrados</div>
+    <div class="stats">
+      <div class="stat"><small>TE FALTA</small><strong id="remaining">$20,100</strong></div>
+      <div class="stat"><small>NÚMEROS COMPLETADOS</small><strong id="count">0 / 200</strong></div>
+    </div>
+    <div class="progressline"><span id="bar"></span></div>
+    <div class="progressmeta"><span id="percent">0% completado</span><span>¡Tú puedes!</span></div>
+  </section>
+
+  <div class="sectionhead"><div><h2>Tu tablero</h2><p>Toca un número para registrar ese ahorro.</p></div><div class="legend">🟣 Pendiente &nbsp; 🟢 Ahorrado</div></div>
+  <section class="panel">
+    <div class="toolbar">
+      <input class="search" id="search" type="number" min="1" max="200" placeholder="Buscar número (1–200)">
+      <select class="filter" id="filter"><option value="all">Todos</option><option value="pending">Pendientes</option><option value="done">Ahorrados</option></select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="actions">
+      <button class="btn primary" id="historyBtn">Ver historial</button>
+      <button class="btn secondary" id="backupBtn">Respaldo</button>
+    </div>
+    <p class="note">Cada número se deposita una sola vez y equivale a su valor en pesos. Puedes elegirlos en cualquier orden y ahorrar cuando puedas.</p>
+  </section>
+
+  <section class="history panel" id="historyPanel" hidden>
+    <div class="sectionhead" style="margin:0 0 8px"><div><h2>Historial de depósitos</h2><p>Registro de los números que has completado.</p></div></div>
+    <div id="historyList"></div>
+    <div class="actions"><button class="btn secondary" id="closeHistory" style="width:100%">Cerrar historial</button></div>
+  </section>
+  <div class="footer">Tu reto. Tu ritmo. $20,100 MXN. · Los datos se guardan en este navegador.</div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3 id="modalTitle">Registrar ahorro</h3>
+    <p id="modalText"></p>
+    <label for="date">Fecha del depósito</label><input id="date" type="date">
+    <label for="memo">Nota (opcional)</label><input id="memo" maxlength="70" placeholder="Ej. Ahorro de la semana">
+    <div class="modalactions"><button class="btn secondary" id="cancel">Cancelar</button><button class="btn primary" id="confirm">Confirmar ahorro</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<input type="file" id="restoreFile" accept="application/json" hidden>
+<script>
+(() => {
+ const KEY='nuChallenge20100_v1';
+ let data={done:{},history:[]}, selected=null;
+ const $=id=>document.getElementById(id);
+ const money=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(n);
+ function load(){try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&parsed.done&&Array.isArray(parsed.history))data=parsed;}}catch(e){}}
+ function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+ function total(){return Object.keys(data.done).reduce((s,k)=>s+Number(k),0);}
+ function render(){
+   const sum=total(), n=Object.keys(data.done).length, pct=sum/20100*100;
+   $('saved').textContent=money(sum);$('remaining').textContent=money(20100-sum);$('count').textContent=`${n} / 200`;
+   $('percent').textContent=`${pct.toFixed(1)}% completado`;$('bar').style.width=pct+'%';
+   const q=Number($('search').value), filter=$('filter').value;const grid=$('grid');grid.innerHTML='';
+   for(let i=1;i<=200;i++){
+     const done=!!data.done[i], matches=(!q||i===q)&&(filter==='all'||(filter==='done'&&done)||(filter==='pending'&&!done));
+     const b=document.createElement('button');b.className='cell'+(done?' done':'')+(!matches?' hidden':'');
+     b.innerHTML=`<b>${i}</b><small>${done?'✓ AHORRADO':money(i)}</small>`;
+     b.setAttribute('aria-label',`Número ${i}, ${done?'ahorrado':'pendiente'}`);
+     b.addEventListener('click',()=>done?undo(i):openModal(i));grid.appendChild(b);
+   }
+   renderHistory();
+ }
+ function renderHistory(){
+   const list=$('historyList');if(!data.history.length){list.innerHTML='<div class="empty">Todavía no hay depósitos registrados.</div>';return;}
+   list.innerHTML=data.history.slice().reverse().map(h=>`<div class="entry"><div><strong>Número ${h.num}</strong><small>${new Date(h.date+'T12:00:00').toLocaleDateString('es-MX')}${h.memo?' · '+escapeHtml(h.memo):''}</small></div><div class="amount">+${money(h.num)}</div></div>`).join('');
+ }
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100);}
+ function openModal(num){selected=num;$('modalTitle').textContent=`Registrar $${num} MXN`;$('modalText').textContent=`¿Ya depositaste $${num} en tu cajita de Nu? Al confirmar, el número ${num} quedará marcado como ahorrado.`;$('date').value=new Date().toLocaleDateString('en-CA');$('memo').value='';$('overlay').classList.add('show');}
+ function closeModal(){$('overlay').classList.remove('show');selected=null;}
+ function undo(num){if(!confirm(`¿Desmarcar el número ${num}? Esto quitará ese depósito del total.`))return;delete data.done[num];data.history=data.history.filter(h=>h.num!==num);save();render();toast(`Número ${num} devuelto a pendientes`);}
+ $('cancel').onclick=closeModal;$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeModal();});
+ $('confirm').onclick=()=>{if(!selected)return;const num=selected;const date=$('date').value||new Date().toLocaleDateString('en-CA');const memo=$('memo').value.trim();data.done[num]=true;data.history.push({num,date,memo});save();closeModal();render();toast(`¡${money(num)} registrados!`);};
+ $('search').addEventListener('input',render);$('filter').addEventListener('change',render);
+ $('historyBtn').onclick=()=>{$('historyPanel').hidden=false;$('historyPanel').scrollIntoView({behavior:'smooth',block:'start'});};
+ $('closeHistory').onclick=()=>$('historyPanel').hidden=true;
+ $('backupBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nu-challenge-respaldo.json';a.click();URL.revokeObjectURL(a.href);toast('Respaldo descargado');};
+ $('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.done||!Array.isArray(d.history))throw Error();data=d;save();render();toast('Respaldo restaurado');}catch(_){alert('Ese archivo no parece ser un respaldo válido.');}e.target.value='';};
+ load();render();
+})();
+</script>
+</body>
+</html>
